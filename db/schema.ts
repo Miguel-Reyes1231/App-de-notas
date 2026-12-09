@@ -6,6 +6,7 @@ import {
   text,
   timestamp,
   varchar,
+  doublePrecision,
 } from "drizzle-orm/pg-core";
 
 export const notas = pgTable("notas", {
@@ -16,4 +17,8 @@ export const notas = pgTable("notas", {
     withTimezone: true,
   }).defaultNow().notNull(),
   archivada: boolean().notNull().default(false),
+
+  // Ubicación geográfica de la nota
+  latitud: doublePrecision(),
+  longitud: doublePrecision(),
 });

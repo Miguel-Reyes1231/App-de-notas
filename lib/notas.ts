@@ -60,10 +60,12 @@ export async function obtenerNota(
   return resultado[0];
 }
 
-// Crear una nueva nota
+// Crear una nueva nota con ubicación opcional
 export async function crearNota(datos: {
   titulo: string;
   contenido: string;
+  latitud?: number;
+  longitud?: number;
 }) {
   await db.insert(notas).values(datos);
 }

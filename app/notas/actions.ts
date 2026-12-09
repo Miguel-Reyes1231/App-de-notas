@@ -16,6 +16,17 @@ const esquemaNota = z.object({
   contenido: z.string().trim().min(1, "El contenido es obligatorio"),
 });
 
+const esquemaCoordenadas = z.object({
+  latitud: z.preprocess(
+    (valor) => valor === "" || valor === null ? undefined : Number(valor),
+    z.number().finite().min(-90).max(90).optional()
+  ),
+  longitud: z.preprocess(
+    (valor) => valor === "" || valor === null ? undefined : Number(valor),
+    z.number().finite().min(-180).max(180).optional()
+  ),
+});
+
 // Acción para crear una nota
 export async function crearNotaAction(
   _estado: { error: string | null },
@@ -32,7 +43,21 @@ export async function crearNotaAction(
     };
   }
 
-  await crearNota(resultado.data);
+  const coordenadas = esquemaCoordenadas.safeParse({
+    latitud: formData.get("latitud"),
+    longitud: formData.get("longitud"),
+  });
+
+  if (!coordenadas.success) {
+    return {
+      error: "Las coordenadas de ubicación no son válidas.",
+    };
+  }
+
+  await crearNota({
+    ...resultado.data,
+    ...coordenadas.data,
+  });
 
   revalidatePath("/notas");
   redirect("/notas");

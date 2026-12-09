@@ -1,0 +1,170 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "53a4c57f-6acc-4781-9327-ed842f597d3a",
+  "prevIds": [
+    "b16557a6-25d7-4597-a04a-a7bd9a8247f7"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "notas",
+        "latitud"
+      ],
+      "writes": [
+        "s|col|public.notas.latitud",
+        "n|col|public.notas.latitud",
+        "e|col|public.notas.latitud"
+      ],
+      "reads": [
+        "n|tbl|public.notas",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "notas",
+        "longitud"
+      ],
+      "writes": [
+        "s|col|public.notas.longitud",
+        "n|col|public.notas.longitud",
+        "e|col|public.notas.longitud"
+      ],
+      "reads": [
+        "n|tbl|public.notas",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "notas",
+        "id"
+      ],
+      "writes": [
+        "s|colprop|public.notas.id.type",
+        "s|colprop|public.notas.id.default",
+        "s|colprop|public.notas.id.identity",
+        "s|colprop|public.notas.id.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.notas",
+        "n|sch|public",
+        "n|col|public.notas.id"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "notas",
+        "titulo"
+      ],
+      "writes": [
+        "s|colprop|public.notas.titulo.type",
+        "s|colprop|public.notas.titulo.default"
+      ],
+      "reads": [
+        "n|tbl|public.notas",
+        "n|sch|public",
+        "n|col|public.notas.titulo"
+      ],
+      "sqlHash": "d6b18fb329090ea7"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "notas",
+        "creada_en"
+      ],
+      "writes": [
+        "s|colprop|public.notas.creada_en.type",
+        "s|colprop|public.notas.creada_en.default"
+      ],
+      "reads": [
+        "n|tbl|public.notas",
+        "n|sch|public",
+        "n|col|public.notas.creada_en"
+      ],
+      "sqlHash": "41fa48bdbff5d92a"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notas",
+        "name": "latitud",
+        "type": "double precision",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "notas",
+        "name": "longitud",
+        "type": "double precision",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"notas\",\"id\"]",
+      "set": {
+        "type": "integer",
+        "identity": {
+          "type": "always",
+          "name": "notas_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        }
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"notas\",\"titulo\"]",
+      "set": {
+        "type": "varchar(255)"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"notas\",\"creada_en\"]",
+      "set": {
+        "type": "timestamp with time zone"
+      }
+    }
+  ]
+}
