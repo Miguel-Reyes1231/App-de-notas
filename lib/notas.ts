@@ -1,14 +1,46 @@
 
-import { eq } from "drizzle-orm";
+import {
+  and,
+  eq,
+  ilike,
+  or,
+} from "drizzle-orm";
 import { db } from "@/db";
 import { notas } from "@/db/schema";
 
 // Tipo de nota basado en el esquema de Drizzle
 export type Nota = typeof notas.$inferSelect;
 
-// Obtener todas las notas
-export async function obtenerNotas(): Promise<Nota[]> {
-  return await db.select().from(notas);
+// Escapar caracteres especiales para la búsqueda LIKE
+function escaparBusqueda(texto: string): string {
+  return texto.replace(/[\\%_]/g, "\\$&");
+}
+
+// Obtener notas y buscar por título o contenido
+export async function obtenerNotas(busqueda = ""): Promise<Nota[]> {
+  const termino = busqueda.trim();
+
+  if (!termino) {
+    return await db
+      .select()
+      .from(notas)
+      .where(eq(notas.archivada, false));
+  }
+
+  const patron = `%${escaparBusqueda(termino)}%`;
+
+  return await db
+    .select()
+    .from(notas)
+    .where(
+      and(
+        eq(notas.archivada, false),
+        or(
+          ilike(notas.titulo, patron),
+          ilike(notas.contenido, patron)
+        )
+      )
+    );
 }
 
 // Obtener una nota por su ID

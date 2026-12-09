@@ -2,22 +2,36 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { obtenerNotas } from "@/lib/notas";
+import { TablaNotas } from "@/components/TablaNotas";
 
-async function ListaNotas() {
-  const notas = await obtenerNotas();
+async function ListaNotas({
+  searchParams,
+}: {
+  searchParams: PageProps<"/notas">["searchParams"];
+}) {
+  const parametros = await searchParams;
+  const q = typeof parametros.q === "string" ? parametros.q : "";
+
+  const notas = await obtenerNotas(q);
 
   return (
-    <ul className="mt-4 flex flex-col gap-3">
-      {notas.map((nota) => (
-        <li key={nota.id} className="break-words rounded-lg border p-4">
-          <Link href={`/notas/${nota.id}`}>{nota.titulo}</Link>
-        </li>
-      ))}
-    </ul>
+    <>
+      {notas.length === 0 ? (
+        <p className="mt-6 text-zinc-600">
+          {q
+            ? `No se encontraron notas para «${q}».`
+            : "Todavía no hay notas."}
+        </p>
+      ) : (
+        <TablaNotas notas={notas} />
+      )}
+    </>
   );
 }
 
-export default function NotasPage() {
+export default function NotasPage({
+  searchParams,
+}: PageProps<"/notas">) {
   return (
     <main className="p-4 md:p-8">
       <h1 className="text-3xl font-bold">Mis notas</h1>
@@ -30,7 +44,7 @@ export default function NotasPage() {
       </Link>
 
       <Suspense fallback={<p className="mt-4">Cargando notas...</p>}>
-        <ListaNotas />
+        <ListaNotas searchParams={searchParams} />
       </Suspense>
     </main>
   );
